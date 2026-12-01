@@ -1,0 +1,679 @@
+{
+  "schema_version": "1.0",
+  "description": "Modular Machi Koro 2 card registry for incremental batch ingestion toward 86 establishments + 20 landmarks.",
+  "target_counts": {
+    "establishments": 86,
+    "landmarks": 20
+  },
+  "batches": [
+    {
+      "batch_id": "batch_est_1_6_red",
+      "description": "Verified physical 1-6 Red establishment cards (Sushi Bar and Café).",
+      "cards": [
+        {
+          "card_id": "sushi_bar",
+          "name": "Sushi Bar",
+          "deck": "est_1_6",
+          "category": "red",
+          "icon": "cup",
+          "quantity": 5,
+          "cost": 2,
+          "activation_numbers": [1],
+          "effect": {
+            "type": "steal_from_active",
+            "coins": 3
+          }
+        },
+        {
+          "card_id": "cafe",
+          "name": "Café",
+          "deck": "est_1_6",
+          "category": "red",
+          "icon": "cup",
+          "quantity": 5,
+          "cost": 1,
+          "activation_numbers": [3],
+          "effect": {
+            "type": "steal_from_active",
+            "coins": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_est_1_6_blue",
+      "description": "Verified physical 1-6 Blue establishment cards (Wheat Field, Vineyard, Flower Garden, Forest).",
+      "cards": [
+        {
+          "card_id": "wheat_field",
+          "name": "Wheat Field",
+          "deck": "est_1_6",
+          "category": "blue",
+          "icon": "wheat",
+          "quantity": 5,
+          "cost": 1,
+          "activation_numbers": [1, 2],
+          "effect": {
+            "type": "bank_income",
+            "coins": 1
+          }
+        },
+        {
+          "card_id": "vineyard",
+          "name": "Vineyard",
+          "deck": "est_1_6",
+          "category": "blue",
+          "icon": "fruit",
+          "quantity": 5,
+          "cost": 1,
+          "activation_numbers": [2],
+          "effect": {
+            "type": "bank_income",
+            "coins": 2
+          }
+        },
+        {
+          "card_id": "flower_garden",
+          "name": "Flower Garden",
+          "deck": "est_1_6",
+          "category": "blue",
+          "icon": "flower",
+          "quantity": 5,
+          "cost": 2,
+          "activation_numbers": [4],
+          "effect": {
+            "type": "bank_income",
+            "coins": 2
+          }
+        },
+        {
+          "card_id": "forest",
+          "name": "Forest",
+          "deck": "est_1_6",
+          "category": "blue",
+          "icon": "gear",
+          "quantity": 5,
+          "cost": 3,
+          "activation_numbers": [5],
+          "effect": {
+            "type": "bank_income",
+            "coins": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_est_1_6_green",
+      "description": "Verified physical 1-6 Green establishment cards (Convenience Store, Bakery, Flower Shop).",
+      "cards": [
+        {
+          "card_id": "convenience_store",
+          "name": "Convenience Store",
+          "deck": "est_1_6",
+          "category": "green",
+          "icon": "bread",
+          "quantity": 5,
+          "cost": 1,
+          "activation_numbers": [4],
+          "effect": {
+            "type": "bank_income",
+            "coins": 3
+          }
+        },
+        {
+          "card_id": "bakery",
+          "name": "Bakery",
+          "deck": "est_1_6",
+          "category": "green",
+          "icon": "bread",
+          "quantity": 5,
+          "cost": 1,
+          "activation_numbers": [2, 3],
+          "effect": {
+            "type": "bank_income",
+            "coins": 2
+          }
+        },
+        {
+          "card_id": "flower_shop",
+          "name": "Flower Shop",
+          "deck": "est_1_6",
+          "category": "green",
+          "icon": "combo",
+          "quantity": 3,
+          "cost": 1,
+          "activation_numbers": [6],
+          "effect": {
+            "type": "bank_income_per_icon",
+            "coins_per_icon": 3,
+            "target_icons": ["flower"],
+            "count_scope": "self"
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_est_1_6_purple",
+      "description": "Verified physical 1-6 Purple establishment card (Business Center).",
+      "cards": [
+        {
+          "card_id": "business_center",
+          "name": "Business Center",
+          "deck": "est_1_6",
+          "category": "purple",
+          "icon": "major",
+          "quantity": 3,
+          "cost": 3,
+          "activation_numbers": [6],
+          "effect": {
+            "type": "swap_establishment",
+            "optional": true,
+            "allow_self": true
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_est_7_12_red",
+      "description": "Verified physical 7-12 Red establishment cards (Family Restaurant and Hamburger Stand).",
+      "cards": [
+        {
+          "card_id": "family_restaurant",
+          "name": "Family Restaurant",
+          "deck": "est_7_12",
+          "category": "red",
+          "icon": "cup",
+          "quantity": 5,
+          "cost": 2,
+          "activation_numbers": [9, 10],
+          "effect": {
+            "type": "steal_from_active",
+            "coins": 2
+          }
+        },
+        {
+          "card_id": "hamburger_stand",
+          "name": "Hamburger Stand",
+          "deck": "est_7_12",
+          "category": "red",
+          "icon": "cup",
+          "quantity": 5,
+          "cost": 1,
+          "activation_numbers": [8],
+          "effect": {
+            "type": "steal_from_active",
+            "coins": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_est_7_12_blue",
+      "description": "Verified physical 7-12 Blue establishment cards (Corn Field, Apple Orchard, Mine).",
+      "cards": [
+        {
+          "card_id": "corn_field",
+          "name": "Corn Field",
+          "deck": "est_7_12",
+          "category": "blue",
+          "icon": "wheat",
+          "quantity": 5,
+          "cost": 2,
+          "activation_numbers": [7],
+          "effect": {
+            "type": "bank_income",
+            "coins": 3
+          }
+        },
+        {
+          "card_id": "apple_orchard",
+          "name": "Apple Orchard",
+          "deck": "est_7_12",
+          "category": "blue",
+          "icon": "fruit",
+          "quantity": 5,
+          "cost": 1,
+          "activation_numbers": [10],
+          "effect": {
+            "type": "bank_income",
+            "coins": 3
+          }
+        },
+        {
+          "card_id": "mine",
+          "name": "Mine",
+          "deck": "est_7_12",
+          "category": "blue",
+          "icon": "gear",
+          "quantity": 5,
+          "cost": 4,
+          "activation_numbers": [11, 12],
+          "effect": {
+            "type": "bank_income",
+            "coins": 6
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_est_7_12_green",
+      "description": "Verified physical 7-12 Green establishment cards (Food Warehouse, Winery, Furniture Factory).",
+      "cards": [
+        {
+          "card_id": "food_warehouse",
+          "name": "Food Warehouse",
+          "deck": "est_7_12",
+          "category": "green",
+          "icon": "combo",
+          "quantity": 3,
+          "cost": 2,
+          "activation_numbers": [10, 11],
+          "effect": {
+            "type": "bank_income_per_icon",
+            "coins_per_icon": 2,
+            "target_icons": ["cup"],
+            "count_scope": "self"
+          }
+        },
+        {
+          "card_id": "winery",
+          "name": "Winery",
+          "deck": "est_7_12",
+          "category": "green",
+          "icon": "combo",
+          "quantity": 3,
+          "cost": 3,
+          "activation_numbers": [9],
+          "effect": {
+            "type": "bank_income_per_icon",
+            "coins_per_icon": 3,
+            "target_icons": ["fruit"],
+            "count_scope": "self"
+          }
+        },
+        {
+          "card_id": "furniture_factory",
+          "name": "Furniture Factory",
+          "deck": "est_7_12",
+          "category": "green",
+          "icon": "combo",
+          "quantity": 3,
+          "cost": 4,
+          "activation_numbers": [8],
+          "effect": {
+            "type": "bank_income_per_icon",
+            "coins_per_icon": 4,
+            "target_icons": ["gear"],
+            "count_scope": "self"
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_est_7_12_purple",
+      "description": "Verified physical 7-12 Purple establishment cards (Stadium and Shopping District).",
+      "cards": [
+        {
+          "card_id": "stadium",
+          "name": "Stadium",
+          "deck": "est_7_12",
+          "category": "purple",
+          "icon": "major",
+          "quantity": 3,
+          "cost": 3,
+          "activation_numbers": [7],
+          "effect": {
+            "type": "steal_from_all_opponents",
+            "coins": 3
+          }
+        },
+        {
+          "card_id": "shopping_district",
+          "name": "Shopping District",
+          "deck": "est_7_12",
+          "category": "purple",
+          "icon": "major",
+          "quantity": 3,
+          "cost": 3,
+          "activation_numbers": [8, 9],
+          "effect": {
+            "type": "steal_half_from_rich_opponents",
+            "min_coins_exclusive": 10
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_landmarks_01",
+      "description": "Verified physical landmarks batch 1 (Radio Tower, Park, French Restaurant, TV Station, Publisher).",
+      "cards": [
+        {
+          "card_id": "radio_tower",
+          "name": "Radio Tower",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "immediate_extra_turn"
+          }
+        },
+        {
+          "card_id": "park",
+          "name": "Park",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "redistribute_coins_evenly"
+          }
+        },
+        {
+          "card_id": "french_restaurant",
+          "name": "French Restaurant",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 14, 22],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "steal_from_all_opponents",
+            "coins": 2
+          }
+        },
+        {
+          "card_id": "tv_station",
+          "name": "TV Station",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "steal_from_opponents_per_icon",
+            "coins_per_icon": 1,
+            "target_icons": ["cup"]
+          }
+        },
+        {
+          "card_id": "publisher",
+          "name": "Publisher",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 14, 22],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "steal_from_opponents_per_icon",
+            "coins_per_icon": 1,
+            "target_icons": ["bread"]
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_landmarks_02",
+      "description": "Verified physical landmarks batch 2 (Farmers Market, Forge, Airport, Temple, Charterhouse).",
+      "cards": [
+        {
+          "card_id": "farmers_market",
+          "name": "Farmers Market",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 14, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "icon_income_bonus",
+            "bonus_coins": 1,
+            "target_icons": ["wheat"]
+          }
+        },
+        {
+          "card_id": "forge",
+          "name": "Forge",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "icon_income_bonus",
+            "bonus_coins": 1,
+            "target_icons": ["gear"]
+          }
+        },
+        {
+          "card_id": "airport",
+          "name": "Airport",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "no_build_bonus",
+            "coins": 5
+          }
+        },
+        {
+          "card_id": "temple",
+          "name": "Temple",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "steal_on_doubles",
+            "coins": 2
+          }
+        },
+        {
+          "card_id": "charterhouse",
+          "name": "Charterhouse",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "zero_income_relief",
+            "coins": 3,
+            "requires_dice_count": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_landmarks_03",
+      "description": "Verified physical landmarks batch 3 (Launch Pad, Observatory, Exhibit Hall, Museum, Loan Office).",
+      "cards": [
+        {
+          "card_id": "launch_pad",
+          "name": "Launch Pad",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [45, 38, 25],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "instant_win"
+          }
+        },
+        {
+          "card_id": "observatory",
+          "name": "Observatory",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 14, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "landmark_cost_discount",
+            "discount_coins": 5,
+            "target_card_ids": ["launch_pad"]
+          }
+        },
+        {
+          "card_id": "exhibit_hall",
+          "name": "Exhibit Hall",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "steal_half_from_rich_opponents",
+            "min_coins_exclusive": 10
+          }
+        },
+        {
+          "card_id": "museum",
+          "name": "Museum",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "immediate",
+          "scope": "builder_only",
+          "effect": {
+            "type": "steal_from_opponents_per_landmark",
+            "coins_per_landmark": 3
+          }
+        },
+        {
+          "card_id": "loan_office",
+          "name": "Loan Office",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 10, 10],
+          "timing": "ongoing",
+          "scope": "builder_only",
+          "build_condition": "only_player_without_landmarks",
+          "effect": {
+            "type": "landmark_cost_discount",
+            "discount_coins": 2,
+            "target_card_ids": null
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "batch_landmarks_04",
+      "description": "Verified physical landmarks batch 4 (Shopping Mall, Amusement Park, Soda Bottling Plant, Moving Company, Tech Startup).",
+      "cards": [
+        {
+          "card_id": "shopping_mall",
+          "name": "Shopping Mall",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 14, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "icon_income_bonus",
+            "bonus_coins": 1,
+            "target_icons": ["bread"]
+          }
+        },
+        {
+          "card_id": "amusement_park",
+          "name": "Amusement Park",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "extra_turn_on_doubles"
+          }
+        },
+        {
+          "card_id": "soda_bottling_plant",
+          "name": "Soda Bottling Plant",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [12, 16, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "icon_income_bonus",
+            "bonus_coins": 1,
+            "target_icons": ["cup"]
+          }
+        },
+        {
+          "card_id": "moving_company",
+          "name": "Moving Company",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 14, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "moving_company",
+            "trigger": "doubles",
+            "bonus_coins": 0
+          }
+        },
+        {
+          "card_id": "tech_startup",
+          "name": "Tech Startup",
+          "deck": "landmarks",
+          "category": "landmark",
+          "icon": "landmark",
+          "quantity": 1,
+          "landmark_costs": [10, 14, 22],
+          "timing": "ongoing",
+          "scope": "all_players",
+          "effect": {
+            "type": "bank_coins_on_roll_total",
+            "target_total": 12,
+            "coins": 8
+          }
+        }
+      ]
+    }
+  ]
+}

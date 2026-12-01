@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "description": "12-card Machi Koro 2 starter registry covering Blue, Green, Red, Purple, and Landmarks.",
+  "cards": [
+    {
+      "card_id": "wheat_field",
+      "name": "Wheat Field",
+      "deck": "est_1_6",
+      "category": "blue",
+      "icon": "wheat",
+      "quantity": 6,
+      "cost": 1,
+      "activation_numbers": [1],
+      "effect": {
+        "type": "bank_income",
+        "coins": 1
+      }
+    },
+    {
+      "card_id": "bakery",
+      "name": "Bakery",
+      "deck": "est_1_6",
+      "category": "green",
+      "icon": "bread",
+      "quantity": 6,
+      "cost": 1,
+      "activation_numbers": [2, 3],
+      "effect": {
+        "type": "bank_income",
+        "coins": 2
+      }
+    },
+    {
+      "card_id": "cafe",
+      "name": "Cafe",
+      "deck": "est_1_6",
+      "category": "red",
+      "icon": "cup",
+      "quantity": 5,
+      "cost": 2,
+      "activation_numbers": [3],
+      "effect": {
+        "type": "steal_from_active",
+        "coins": 1
+      }
+    },
+    {
+      "card_id": "business_center",
+      "name": "Business Center",
+      "deck": "est_1_6",
+      "category": "purple",
+      "icon": "major",
+      "quantity": 3,
+      "cost": 6,
+      "activation_numbers": [6],
+      "effect": {
+        "type": "swap_establishment",
+        "optional": true,
+        "allow_self": true
+      }
+    },
+    {
+      "card_id": "furniture_factory",
+      "name": "Furniture Factory",
+      "deck": "est_7_12",
+      "category": "green",
+      "icon": "gear",
+      "quantity": 5,
+      "cost": 3,
+      "activation_numbers": [8],
+      "effect": {
+        "type": "bank_income",
+        "coins": 3
+      }
+    },
+    {
+      "card_id": "family_restaurant",
+      "name": "Family Restaurant",
+      "deck": "est_7_12",
+      "category": "red",
+      "icon": "cup",
+      "quantity": 5,
+      "cost": 3,
+      "activation_numbers": [9, 10],
+      "effect": {
+        "type": "steal_from_active",
+        "coins": 2
+      }
+    },
+    {
+      "card_id": "apple_orchard",
+      "name": "Apple Orchard",
+      "deck": "est_7_12",
+      "category": "blue",
+      "icon": "wheat",
+      "quantity": 5,
+      "cost": 3,
+      "activation_numbers": [10],
+      "effect": {
+        "type": "bank_income",
+        "coins": 3
+      }
+    },
+    {
+      "card_id": "amusement_park",
+      "name": "Amusement Park",
+      "deck": "landmarks",
+      "category": "landmark",
+      "icon": "landmark",
+      "quantity": 3,
+      "landmark_costs": [10, 14, 22],
+      "timing": "ongoing",
+      "scope": "builder_only",
+      "effect": {
+        "type": "extra_turn_on_doubles"
+      }
+    },
+    {
+      "card_id": "radio_tower",
+      "name": "Radio Tower",
+      "deck": "landmarks",
+      "category": "landmark",
+      "icon": "landmark",
+      "quantity": 3,
+      "landmark_costs": [10, 14, 22],
+      "timing": "immediate",
+      "scope": "builder_only",
+      "effect": {
+        "type": "immediate_extra_turn"
+      }
+    },
+    {
+      "card_id": "charterhouse",
+      "name": "Charterhouse",
+      "deck": "landmarks",
+      "category": "landmark",
+      "icon": "landmark",
+      "quantity": 3,
+      "landmark_costs": [8, 12, 16],
+      "timing": "ongoing",
+      "scope": "all_players",
+      "effect": {
+        "type": "zero_income_relief",
+        "coins": 3,
+        "requires_dice_count": 2
+      }
+    },
+    {
+      "card_id": "shopping_mall",
+      "name": "Shopping Mall",
+      "deck": "landmarks",
+      "category": "landmark",
+      "icon": "landmark",
+      "quantity": 3,
+      "landmark_costs": [10, 14, 22],
+      "timing": "ongoing",
+      "scope": "builder_only",
+      "effect": {
+        "type": "icon_income_bonus",
+        "bonus_coins": 1,
+        "target_icons": ["cup", "bread"]
+      }
+    },
+    {
+      "card_id": "moving_company",
+      "name": "Moving Company",
+      "deck": "landmarks",
+      "category": "landmark",
+      "icon": "landmark",
+      "quantity": 3,
+      "landmark_costs": [5, 8, 12],
+      "timing": "ongoing",
+      "scope": "all_players",
+      "effect": {
+        "type": "moving_company",
+        "trigger": "doubles",
+        "bonus_coins": 0
+      }
+    }
+  ]
+}

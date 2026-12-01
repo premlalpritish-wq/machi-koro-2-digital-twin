@@ -1,0 +1,20 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Test & virtual environment caches
+.pytest_cache/
+.venv/
+venv/
+
+# Editor / IDE directories
+.vscode/
+.idea/
+
+# Runtime & temporary files
+match_log.jsonl
+*.tmp
+UserspreniAppDataLocalTemppytest_runner_tmp/
+
+# Keep Match Logs/*.jsonl tracked as verifiable hash-chained replay artifacts
+!Match Logs/*.jsonl

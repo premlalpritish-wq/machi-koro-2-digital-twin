@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machi Koro 2 — PvE Digital Twin</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --surface: #131b2e;
+      --surface-2: #1a253d;
+      --border: #263452;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --landmark: #f59e0b;
+      --you-glow: rgba(56, 189, 248, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .pill.phase { border-color: var(--accent); color: var(--accent); }
+    .pill.audit-ok { border-color: var(--green); color: #86efac; }
+    .pill.audit-bad { border-color: var(--red); color: #fca5a5; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .controls input {
+      width: 96px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #21304f;
+    }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    button.primary:hover:not(:disabled) { background: #0369a1; }
+
+    .winner-banner {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.18));
+      border: 1px solid var(--gold);
+      font-weight: 700;
+      font-size: 1.05rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .winner-banner.visible { display: flex; }
+
+    .error-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      font-size: 0.88rem;
+    }
+    .error-banner.visible { display: block; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .panel h2 {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .actions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .action-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 12px;
+      min-width: 126px;
+      text-align: left;
+    }
+    .action-btn .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .action-btn.cat-blue { border-left: 4px solid var(--blue); }
+    .action-btn.cat-green { border-left: 4px solid var(--green); }
+    .action-btn.cat-red { border-left: 4px solid var(--red); }
+    .action-btn.cat-purple { border-left: 4px solid var(--purple); }
+    .action-btn.cat-landmark { border-left: 4px solid var(--landmark); }
+    .action-btn.roll-btn { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+
+    .swap-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      max-width: 100%;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1080px) {
+      .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .players-grid { grid-template-columns: 1fr; }
+    }
+
+    .player-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .player-card.is-you {
+      background: linear-gradient(180deg, var(--you-glow), var(--surface-2));
+      border-color: var(--accent);
+    }
+    .player-card.is-active {
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+    }
+    .you-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent);
+      color: #bae6fd;
+      vertical-align: middle;
+    }
+    .wait-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .player-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .player-name { font-weight: 700; font-size: 0.94rem; }
+    .player-role { font-size: 0.75rem; color: var(--muted); }
+    .coins-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .coins-badge {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+    .coin-delta {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      animation: deltaPop 0.22s ease-out;
+    }
+    .coin-delta.pos {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+    .coin-delta.neg {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+    @keyframes deltaPop {
+      0% { transform: scale(0.82); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      transition: box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .chip.cat-blue { border-left-color: var(--blue); }
+    .chip.cat-green { border-left-color: var(--green); }
+    .chip.cat-red { border-left-color: var(--red); }
+    .chip.cat-purple { border-left-color: var(--purple); }
+    .chip.cat-landmark { border-left-color: var(--landmark); color: #fde68a; }
+    .chip.triggered {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.18);
+      box-shadow: 0 0 0 1px var(--gold), 0 0 12px rgba(251, 191, 36, 0.45);
+      transform: translateY(-1px);
+      font-weight: 700;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 14px;
+      align-items: start;
+    }
+    .board-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .sidebar-panel {
+      position: sticky;
+      top: 14px;
+      max-height: calc(100vh - 28px);
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 1120px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .sidebar-panel { position: static; max-height: 460px; }
+    }
+
+    .playback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+    .playback-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .playback-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .speed-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .speed-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .speed-btn.active {
+      background: #0284c7;
+      color: #fff;
+    }
+    .playback-status {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .market-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .market-row-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .market-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .market-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-top-width: 4px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+    }
+    .market-card.cat-blue { border-top-color: var(--blue); }
+    .market-card.cat-green { border-top-color: var(--green); }
+    .market-card.cat-red { border-top-color: var(--red); }
+    .market-card.cat-purple { border-top-color: var(--purple); }
+    .market-card.cat-landmark { border-top-color: var(--landmark); }
+    .market-card .mc-title { font-weight: 700; display: flex; justify-content: space-between; gap: 6px; }
+    .market-card .mc-meta { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+    .feed {
+      flex: 1;
+      min-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .turn-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--muted);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .turn-card.p-0 { border-left-color: var(--accent); }
+    .turn-card.p-1 { border-left-color: var(--red); }
+    .turn-card.p-2 { border-left-color: var(--green); }
+    .turn-card.p-3 { border-left-color: var(--landmark); }
+    .turn-card.p-4 { border-left-color: var(--purple); }
+    .turn-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(11, 16, 27, 0.45);
+      border-bottom: 1px solid rgba(38, 52, 82, 0.7);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .turn-card.p-0 .turn-card-title { color: #7dd3fc; }
+    .turn-card.p-1 .turn-card-title { color: #fca5a5; }
+    .turn-card.p-2 .turn-card-title { color: #86efac; }
+    .turn-card.p-3 .turn-card-title { color: #fcd34d; }
+    .turn-card.p-4 .turn-card-title { color: #d8b4fe; }
+    .turn-card-dice {
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .turn-card-events {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 7px 10px;
+    }
+    .feed-ev {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.79rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .ev-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+      background: var(--muted);
+    }
+    .ev-dot.cat-blue { background: var(--blue); }
+    .ev-dot.cat-green { background: var(--green); }
+    .ev-dot.cat-red { background: var(--red); }
+    .ev-dot.cat-purple { background: var(--purple); }
+    .ev-dot.cat-landmark { background: var(--landmark); }
+    .ev-dot.cat-dice { background: var(--accent); }
+
+    .chip[data-card-id],
+    .market-card[data-card-id],
+    .action-btn[data-card-id] {
+      cursor: pointer;
+    }
+    .market-card[data-card-id]:hover {
+      border-color: var(--accent);
+      background: #1e2c4a;
+    }
+    .chip[data-card-id]:hover {
+      border-color: var(--accent);
+    }
+
+    .chip.swap-candidate {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+      animation: swapPulse 1.4s ease-in-out infinite;
+    }
+    .chip.swap-candidate:hover {
+      background: rgba(56, 189, 248, 0.28);
+      transform: translateY(-1px);
+    }
+    .chip.swap-selected {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.24);
+      box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(251, 191, 36, 0.55);
+      font-weight: 800;
+      transform: translateY(-1px);
+    }
+    @keyframes swapPulse {
+      0%, 100% { box-shadow: 0 0 0 1px var(--accent), 0 0 8px rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 0 2px var(--accent), 0 0 14px rgba(56, 189, 248, 0.65); }
+    }
+
+    .swap-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+    }
+    .swap-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e9d5ff;
+    }
+    .swap-summary {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .swap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .card-popover {
+      position: fixed;
+      z-index: 1000;
+      width: 310px;
+      max-width: calc(100vw - 24px);
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-popover.pinned {
+      pointer-events: auto;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--accent);
+    }
+    .card-popover[hidden] { display: none; }
+    .card-popover.cat-blue { border-top-color: var(--blue); }
+    .card-popover.cat-green { border-top-color: var(--green); }
+    .card-popover.cat-red { border-top-color: var(--red); }
+    .card-popover.cat-purple { border-top-color: var(--purple); }
+    .card-popover.cat-landmark { border-top-color: var(--landmark); }
+    .cp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cp-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .cp-pin-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cp-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+    .cp-effect {
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: var(--text);
+      background: rgba(26, 37, 61, 0.65);
+      border: 1px solid rgba(38, 52, 82, 0.85);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .cp-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-group">
+        <h1 id="appTitle">Machi Koro 2 — PvE</h1>
+        <span class="pill" id="turnPill">Turn 0</span>
+        <span class="pill phase" id="phasePill">SETUP_BUILD</span>
+        <span class="pill" id="activePill">Active: P0</span>
+        <span class="pill" id="rollPill" style="display:none"></span>
+        <span class="pill" id="seedPill">Seed: —</span>
+        <span class="pill audit-ok" id="auditPill">Audit: checking…</span>
+      </div>
+      <div class="controls">
+        <input id="seedInput" type="number" placeholder="Random seed" title="Optional RNG seed" />
+        <button class="primary" id="newGameBtn" type="button">New Game</button>
+        <button id="exportLogBtn" type="button" title="Download full hash-chained match log (.jsonl)">Export Log</button>
+      </div>
+    </header>
+
+    <div class="winner-banner" id="winnerBanner">
+      <span id="winnerText">Game Over!</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="winnerWaitMsg" style="display:none;font-size:0.88rem;color:var(--muted)">Waiting for Host to start a new game...</span>
+        <button class="primary" id="winnerNewGameBtn" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <div class="playback-bar" id="playbackBar">
+      <div class="playback-group">
+        <span class="playback-label" id="playbackLabel">Bot Pacing</span>
+        <div class="speed-group" role="group" aria-label="Playback speed">
+          <button type="button" class="speed-btn" data-speed="step">Step</button>
+          <button type="button" class="speed-btn active" data-speed="1x">1x</button>
+          <button type="button" class="speed-btn" data-speed="2x">2x</button>
+          <button type="button" class="speed-btn" data-speed="instant">Instant</button>
+        </div>
+        <button type="button" class="primary" id="nextStepBtn" style="display:none">Next Step ▶</button>
+        <button type="button" id="skipTurnBtn" style="display:none">Skip to My Turn ⏭</button>
+      </div>
+      <span class="playback-status" id="playbackStatus">Ready</span>
+    </div>
+
+    <div class="workspace-grid">
+      <div class="board-column">
+        <section class="panel">
+          <h2>
+            <span id="actionsTitle">Your Actions (Seat 0)</span>
+            <span id="actionHint" style="font-size:0.78rem;text-transform:none;letter-spacing:0"></span>
+          </h2>
+          <div class="actions-grid" id="actionsContainer"></div>
+        </section>
+
+        <section class="panel">
+          <h2><span>Players (5 Seats)</span></h2>
+          <div class="players-grid" id="playersContainer"></div>
+        </section>
+
+        <section class="panel">
+          <h2><span>Market Supply</span></h2>
+          <div class="market-rows" id="marketContainer"></div>
+        </section>
+      </div>
+
+      <aside class="panel sidebar-panel">
+        <h2>
+          <span>Live Turn &amp; Event Feed</span>
+          <span id="feedCount" style="font-size:0.75rem;text-transform:none;letter-spacing:0"></span>
+        </h2>
+        <div class="feed" id="feedContainer"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="cardPopover" class="card-popover" role="tooltip" hidden></div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawSeatToken = urlParams.get("token");
+    const seatToken = rawSeatToken && rawSeatToken.trim() ? rawSeatToken.trim() : null;
+
+    let currentState = null;
+    let cardsCatalog = {};
+    let lastAudit = null;
+    let mySeat = 0;
+    let isMultiplayer = false;
+    let currentMatchId = null;
+    let lastFrameSeq = 0;
+    let pollTimer = null;
+    let isPolling = false;
+    let busy = false;
+    let isSubmittingAction = false;
+    let isResetting = false;
+    let playbackSpeed = "1x"; // "step" | "1x" | "2x" | "instant"
+    let playbackActive = false;
+    let playbackCancelToken = 0;
+    let playbackResolveStep = null;
+    let playbackSkipRequested = false;
+    let clearFxTimer = null;
+    let activeFx = { coinDeltas: {}, triggeredCards: new Set() };
+    let pinnedPopoverCardId = null;
+    let swapState = { giveCardId: null, targetPlayerId: null, takeCardId: null };
+
+    function buildStateUrl(includeSinceSeq = false) {
+      const params = new URLSearchParams();
+      if (!isMultiplayer && !seatToken) {
+        params.set("player_id", "0");
+      }
+      if (includeSinceSeq) {
+        params.set("since_seq", String(lastFrameSeq));
+      }
+      if (seatToken) {
+        params.set("token", seatToken);
+      }
+      const qs = params.toString();
+      return qs ? `/state?${qs}` : "/state";
+    }
+
+    function authHeaders(extra = {}) {
+      return seatToken ? { ...extra, "X-Seat-Token": seatToken } : { ...extra };
+    }
+
+    function cancelPlayback() {
+      playbackCancelToken++;
+      playbackActive = false;
+      playbackSkipRequested = false;
+      if (playbackResolveStep) {
+        const fn = playbackResolveStep;
+        playbackResolveStep = null;
+        fn();
+      }
+    }
+
+    function resetSwapState() {
+      swapState = { giveCardId: null, targetPlayerId: null, takeCardId: null };
+    }
+
+    function getActiveSwaps(st = currentState) {
+      if (!st || st.game_over || playbackActive || busy || mySeat === null || st.active_player !== mySeat) {
+        return [];
+      }
+      return (st.legal_actions || []).filter(a => a.action_type === "SWAP_ESTABLISHMENT");
+    }
+
+    function syncSwapState(swaps) {
+      if (!swaps || swaps.length === 0) {
+        resetSwapState();
+        return;
+      }
+      if (swapState.giveCardId && !swaps.some(s => s.give_card_id === swapState.giveCardId)) {
+        resetSwapState();
+        return;
+      }
+      if (
+        swapState.takeCardId &&
+        !swaps.some(
+          s =>
+            s.give_card_id === swapState.giveCardId &&
+            s.target_player_id === swapState.targetPlayerId &&
+            s.take_card_id === swapState.takeCardId
+        )
+      ) {
+        swapState.targetPlayerId = null;
+        swapState.takeCardId = null;
+      }
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function cardMeta(cardId) {
+      const entry = cardsCatalog[cardId] || currentState?.card_catalog?.[cardId];
+      if (!entry) {
+        return {
+          card_id: cardId,
+          name: cardId,
+          type: "establishment",
+          color: "blue",
+          category: "blue",
+          icon: "",
+          cost: null,
+          landmark_costs: null,
+          activation_numbers: [],
+          effect_text: "",
+        };
+      }
+      return {
+        ...entry,
+        category: entry.category || entry.color || "blue",
+        color: entry.color || entry.category || "blue",
+        type: entry.type || (entry.category === "landmark" ? "landmark" : "establishment"),
+      };
+    }
+
+    function playerLabel(pid) {
+      if (pid === null || pid === undefined) return "System";
+      const meta = (currentState?.player_meta || []).find(p => p.player_id === pid);
+      if (!meta) return `Player ${pid}`;
+      if (mySeat !== null && pid === mySeat) {
+        return isMultiplayer ? `P${pid} · ${meta.name} (You)` : `Player ${pid} (You)`;
+      }
+      return `P${pid} · ${meta.name}`;
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("errorBanner");
+      if (!msg) {
+        el.classList.remove("visible");
+        el.textContent = "";
+      } else {
+        el.textContent = msg;
+        el.classList.add("visible");
+      }
+    }
+
+    function clearTemporaryFx() {
+      if (clearFxTimer) {
+        clearTimeout(clearFxTimer);
+        clearFxTimer = null;
+      }
+      activeFx = { coinDeltas: {}, triggeredCards: new Set() };
+    }
+
+    function scheduleClearFx(delayMs = 2500) {
+      if (clearFxTimer) clearTimeout(clearFxTimer);
+      clearFxTimer = setTimeout(() => {
+        activeFx = { coinDeltas: {}, triggeredCards: new Set() };
+        if (currentState && !playbackActive) {
+          renderPlayers(currentState, activeFx);
+        }
+      }, delayMs);
+    }
+
+    function extractTriggeredCards(events) {
+      const set = new Set();
+      for (const ev of events || []) {
+        const p = ev.payload || {};
+        if (
+          ev.event_type === "blue_income_paid" ||
+          ev.event_type === "green_income_paid" ||
+          ev.event_type === "landmark_triggered"
+        ) {
+          if (p.player_id !== undefined && p.card_id) {
+            set.add(`${p.player_id}:${p.card_id}`);
+          }
+        } else if (
+          ev.event_type === "red_debt_settled" ||
+          ev.event_type === "purple_steal_settled"
+        ) {
+          if (p.creditor !== undefined && p.card_id) {
+            set.add(`${p.creditor}:${p.card_id}`);
+          }
+        }
+      }
+      return set;
+    }
+
+    function diffCoinDeltas(prevPlayers, nextPlayers) {
+      const deltas = {};
+      if (!prevPlayers || !nextPlayers) return deltas;
+      for (const np of nextPlayers) {
+        const pp = prevPlayers.find(x => x.player_id === np.player_id);
+        if (pp && np.coins !== pp.coins) {
+          deltas[String(np.player_id)] = np.coins - pp.coins;
+        }
+      }
+      return deltas;
+    }
+
+    function findNewEventsTail(prevEvents, nextEvents) {
+      if (!nextEvents || nextEvents.length === 0) return [];
+      if (!prevEvents || prevEvents.length === 0) return nextEvents.slice();
+      const prevKeys = prevEvents.map(e => `${e.turn}|${e.event_type}|${JSON.stringify(e.payload)}`);
+      const nextKeys = nextEvents.map(e => `${e.turn}|${e.event_type}|${JSON.stringify(e.payload)}`);
+      const maxOverlap = Math.min(prevKeys.length, nextKeys.length);
+      for (let len = maxOverlap; len > 0; len--) {
+        let match = true;
+        for (let i = 0; i < len; i++) {
+          if (prevKeys[prevKeys.length - len + i] !== nextKeys[i]) {
+            match = false;
+            break;
+          }
+        }
+        if (match) return nextEvents.slice(len);
+      }
+      return nextEvents.slice();
+    }
+
+    function updatePlaybackUI(statusText = "Ready") {
+      const nextBtn = document.getElementById("nextStepBtn");
+      const skipBtn = document.getElementById("skipTurnBtn");
+      const statusEl = document.getElementById("playbackStatus");
+      statusEl.textContent = statusText;
+      nextBtn.style.display = playbackActive && playbackSpeed === "step" ? "inline-flex" : "none";
+      skipBtn.style.display = playbackActive ? "inline-flex" : "none";
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.speed === playbackSpeed);
+      });
+    }
+
+    function setPlaybackSpeed(speed) {
+      playbackSpeed = speed;
+      updatePlaybackUI(document.getElementById("playbackStatus").textContent);
+      if (playbackActive && speed === "instant") {
+        playbackSkipRequested = true;
+        if (playbackResolveStep) {
+          const fn = playbackResolveStep;
+          playbackResolveStep = null;
+          fn();
+        }
+      } else if (playbackActive && speed !== "step" && playbackResolveStep) {
+        const fn = playbackResolveStep;
+        playbackResolveStep = null;
+        fn();
+      }
+    }
+
+    function waitPlaybackDelay(token) {
+      if (playbackSkipRequested || playbackSpeed === "instant" || token !== playbackCancelToken) {
+        return Promise.resolve();
+      }
+      if (playbackSpeed === "step") {
+        return new Promise(resolve => {
+          playbackResolveStep = resolve;
+        });
+      }
+      const ms = playbackSpeed === "2x" ? 400 : 900;
+      return new Promise(resolve => {
+        const timer = setTimeout(() => {
+          if (playbackResolveStep === wake) playbackResolveStep = null;
+          resolve();
+        }, ms);
+        function wake() {
+          clearTimeout(timer);
+          resolve();
+        }
+        playbackResolveStep = wake;
+      });
+    }
+
+    function syncServerMetadata(st) {
+      if (!st) return;
+      isMultiplayer = Boolean(st.is_multiplayer);
+      if (st.my_seat !== undefined) {
+        mySeat = st.my_seat;
+      }
+      if (typeof st.match_id === "number") {
+        currentMatchId = st.match_id;
+      }
+      if (typeof st.latest_frame_seq === "number") {
+        lastFrameSeq = Math.max(lastFrameSeq, st.latest_frame_seq);
+      }
+    }
+
+    async function fetchStateAndAudit() {
+      const [stRes, audRes] = await Promise.all([
+        fetch(buildStateUrl(false), { headers: authHeaders() }),
+        fetch("/audit"),
+      ]);
+      const st = await stRes.json();
+      const aud = await audRes.json();
+      if (!stRes.ok) throw new Error(st.error || "Failed to load state");
+      isMultiplayer = Boolean(st.is_multiplayer);
+      mySeat = st.my_seat !== undefined ? st.my_seat : 0;
+      currentMatchId = typeof st.match_id === "number" ? st.match_id : currentMatchId;
+      lastFrameSeq = typeof st.latest_frame_seq === "number" ? st.latest_frame_seq : 0;
+      currentState = st;
+      lastAudit = aud;
+      renderAll(st, aud, activeFx);
+      startPollingIfNeeded();
+    }
+
+    async function playTurnFrames(prevState, turnFrames, finalState) {
+      const token = ++playbackCancelToken;
+      playbackActive = true;
+      playbackSkipRequested = false;
+
+      const allNewEvents = findNewEventsTail(prevState?.recent_events || [], finalState.recent_events || []);
+      const totalBotEvents = turnFrames.reduce((acc, f) => acc + (f.events ? f.events.length : 0), 0);
+      const humanEventsCount = Math.max(0, allNewEvents.length - totalBotEvents);
+      const displayedEvents = [
+        ...(prevState?.recent_events || []),
+        ...allNewEvents.slice(0, humanEventsCount),
+      ];
+
+      let lastFrameFx = { coinDeltas: {}, triggeredCards: new Set() };
+
+      for (let i = 0; i < turnFrames.length; i++) {
+        if (playbackSkipRequested || playbackSpeed === "instant" || token !== playbackCancelToken) {
+          break;
+        }
+        const frame = turnFrames[i];
+        if (frame.events && frame.events.length > 0) {
+          displayedEvents.push(...frame.events);
+        }
+        const snap = frame.board_snapshot;
+        const frameState = {
+          ...finalState,
+          turn_number: snap.turn_number,
+          phase: snap.phase,
+          active_player: frame.active_player,
+          game_over: snap.phase === "GAME_OVER",
+          winner: snap.winner,
+          recent_events: displayedEvents.slice(),
+          redacted_state: snap,
+          legal_actions: [],
+        };
+        lastFrameFx = {
+          coinDeltas: frame.coin_deltas || {},
+          triggeredCards: extractTriggeredCards(frame.events || []),
+        };
+        activeFx = lastFrameFx;
+        currentState = frameState;
+        const stepDesc = frame.dice_roll
+          ? `Roll [${frame.dice_roll.dice.join("+")}]=${frame.dice_roll.total}`
+          : snap.phase;
+        updatePlaybackUI(`Playing ${playerLabel(frame.active_player)} · ${stepDesc} (${i + 1}/${turnFrames.length})`);
+        renderAll(frameState, lastAudit, activeFx);
+
+        await waitPlaybackDelay(token);
+      }
+
+      if (token !== playbackCancelToken) return;
+      playbackActive = false;
+      playbackResolveStep = null;
+      const wasSkipped = playbackSkipRequested || playbackSpeed === "instant";
+      playbackSkipRequested = false;
+
+      currentState = finalState;
+      activeFx = wasSkipped ? { coinDeltas: {}, triggeredCards: new Set() } : lastFrameFx;
+      updatePlaybackUI("Ready");
+      const audRes = await fetch("/audit");
+      const aud = await audRes.json();
+      if (token !== playbackCancelToken) return;
+      lastAudit = aud;
+      renderAll(finalState, aud, activeFx);
+      if (!wasSkipped) scheduleClearFx(2200);
+    }
+
+    async function submitAction(actionObj, reasoning = "Human UI move") {
+      if (
+        busy ||
+        isSubmittingAction ||
+        isResetting ||
+        playbackActive ||
+        mySeat === null ||
+        !currentState ||
+        currentState.active_player !== mySeat
+      ) {
+        return;
+      }
+      busy = true;
+      isSubmittingAction = true;
+      hideCardPopover(true);
+      resetSwapState();
+      clearTemporaryFx();
+      showError("");
+      const prevState = currentState;
+      renderActions(currentState);
+      try {
+        const bodyPayload = {
+          player_id: mySeat,
+          action: actionObj,
+          reasoning,
+          ...(seatToken ? { token: seatToken } : {}),
+        };
+        const res = await fetch("/act", {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify(bodyPayload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || `Action rejected (${res.status})`);
+          busy = false;
+          isSubmittingAction = false;
+          await fetchStateAndAudit();
+          return;
+        }
+
+        const finalState = data.final_state;
+        const turnFrames = Array.isArray(data.turn_frames) ? data.turn_frames : [];
+        if (typeof data.match_id === "number") {
+          currentMatchId = data.match_id;
+        }
+        if (typeof data.latest_frame_seq === "number") {
+          lastFrameSeq = Math.max(lastFrameSeq, data.latest_frame_seq);
+        }
+        if (finalState) {
+          syncServerMetadata(finalState);
+        }
+
+        if (finalState && turnFrames.length > 0 && playbackSpeed !== "instant") {
+          busy = false;
+          isSubmittingAction = false;
+          await playTurnFrames(prevState, turnFrames, finalState);
+          return;
+        }
+
+        if (finalState) {
+          const newEvents = findNewEventsTail(prevState?.recent_events || [], finalState.recent_events || []);
+          const coinDeltas = turnFrames.length === 0
+            ? diffCoinDeltas(prevState?.redacted_state?.players, finalState.redacted_state?.players)
+            : {};
+          const triggeredCards = turnFrames.length === 0
+            ? extractTriggeredCards(newEvents)
+            : new Set();
+          activeFx = { coinDeltas, triggeredCards };
+          currentState = finalState;
+          const audRes = await fetch("/audit");
+          const aud = await audRes.json();
+          lastAudit = aud;
+          busy = false;
+          isSubmittingAction = false;
+          renderAll(finalState, aud, activeFx);
+          if (Object.keys(coinDeltas).length > 0 || triggeredCards.size > 0) {
+            scheduleClearFx(2500);
+          }
+        } else {
+          busy = false;
+          isSubmittingAction = false;
+          await fetchStateAndAudit();
+        }
+      } catch (err) {
+        showError(String(err));
+      } finally {
+        busy = false;
+        isSubmittingAction = false;
+        if (currentState && !playbackActive) renderActions(currentState);
+      }
+    }
+
+    async function resetGame() {
+      if (isResetting || isSubmittingAction || (isMultiplayer && mySeat !== 0)) return;
+      cancelPlayback();
+      clearTemporaryFx();
+      resetSwapState();
+      hideCardPopover(true);
+      updatePlaybackUI("Ready");
+      busy = true;
+      isResetting = true;
+      isSubmittingAction = false;
+      showError("");
+      try {
+        const rawSeed = document.getElementById("seedInput").value.trim();
+        const seed = rawSeed === "" ? null : Number.parseInt(rawSeed, 10);
+        const res = await fetch("/reset", {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            seed: Number.isNaN(seed) ? null : seed,
+            pve_mode: true,
+            ...(seatToken ? { token: seatToken } : {}),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) showError(data.error || "Reset failed");
+        const [stRes, audRes] = await Promise.all([
+          fetch(buildStateUrl(false), { headers: authHeaders() }),
+          fetch("/audit"),
+        ]);
+        const st = await stRes.json();
+        const aud = await audRes.json();
+        if (!stRes.ok) throw new Error(st.error || "Failed to load state");
+        busy = false;
+        isResetting = false;
+        isSubmittingAction = false;
+        isMultiplayer = Boolean(st.is_multiplayer);
+        mySeat = st.my_seat !== undefined ? st.my_seat : 0;
+        currentMatchId = typeof st.match_id === "number" ? st.match_id : currentMatchId;
+        lastFrameSeq = typeof st.latest_frame_seq === "number" ? st.latest_frame_seq : 0;
+        currentState = st;
+        lastAudit = aud;
+        renderAll(st, aud, activeFx);
+      } catch (err) {
+        showError(String(err));
+      } finally {
+        busy = false;
+        isResetting = false;
+        isSubmittingAction = false;
+        if (currentState && !playbackActive) renderActions(currentState);
+      }
+    }
+
+    async function pollServerState() {
+      if (!isMultiplayer || isSubmittingAction || isResetting || playbackActive || isPolling) {
+        return;
+      }
+      isPolling = true;
+      try {
+        const res = await fetch(buildStateUrl(true), { headers: authHeaders() });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (isSubmittingAction || isResetting || playbackActive) return;
+
+        if (currentMatchId !== null && typeof data.match_id === "number" && data.match_id !== currentMatchId) {
+          cancelPlayback();
+          clearTemporaryFx();
+          resetSwapState();
+          hideCardPopover(true);
+          updatePlaybackUI("Ready");
+          isMultiplayer = Boolean(data.is_multiplayer);
+          mySeat = data.my_seat !== undefined ? data.my_seat : mySeat;
+          currentMatchId = data.match_id;
+          lastFrameSeq = typeof data.latest_frame_seq === "number" ? data.latest_frame_seq : 0;
+          currentState = data;
+          const audRes = await fetch("/audit");
+          if (audRes.ok) lastAudit = await audRes.json();
+          renderAll(data, lastAudit, activeFx);
+          return;
+        }
+
+        const missed = Array.isArray(data.missed_frames) ? data.missed_frames : [];
+        if (missed.length > 0) {
+          const prevState = currentState;
+          if (typeof data.latest_frame_seq === "number") {
+            lastFrameSeq = Math.max(lastFrameSeq, data.latest_frame_seq);
+          }
+          if (playbackSpeed !== "instant") {
+            await playTurnFrames(prevState, missed, data);
+          } else {
+            currentState = data;
+            const audRes = await fetch("/audit");
+            if (audRes.ok) lastAudit = await audRes.json();
+            renderAll(data, lastAudit, activeFx);
+          }
+        }
+      } catch (_err) {
+        // Ignore transient network errors while polling over tunnels
+      } finally {
+        isPolling = false;
+      }
+    }
+
+    function startPollingIfNeeded() {
+      if (isMultiplayer && !pollTimer) {
+        pollTimer = setInterval(pollServerState, 1200);
+      }
+    }
+
+    function renderAll(st, aud, fx = activeFx) {
+      const rs = st.redacted_state;
+      const appTitleEl = document.getElementById("appTitle");
+      if (appTitleEl) {
+        appTitleEl.textContent = isMultiplayer ? "Machi Koro 2 — Multiplayer" : "Machi Koro 2 — PvE";
+      }
+      const playbackLabelEl = document.getElementById("playbackLabel");
+      if (playbackLabelEl) {
+        playbackLabelEl.textContent = isMultiplayer ? "Turn Pacing" : "Bot Pacing";
+      }
+
+      const canReset = !isMultiplayer || mySeat === 0;
+      document.getElementById("seedInput").style.display = canReset ? "" : "none";
+      document.getElementById("newGameBtn").style.display = canReset ? "" : "none";
+
+      document.getElementById("turnPill").textContent =
+        rs.setup_round ? `Setup Round ${rs.setup_round}/3` : `Turn ${st.turn_number}`;
+      document.getElementById("phasePill").textContent = st.phase;
+      document.getElementById("activePill").textContent = `Active: ${playerLabel(st.active_player)}`;
+      document.getElementById("seedPill").textContent = `Seed: ${st.seed}`;
+
+      const rollPill = document.getElementById("rollPill");
+      if (rs.last_roll) {
+        rollPill.style.display = "inline-flex";
+        rollPill.textContent = `Last Roll: [${rs.last_roll.dice.join("+")}] = ${rs.last_roll.total}${rs.last_roll.is_doubles ? " (Doubles!)" : ""}`;
+      } else {
+        rollPill.style.display = "none";
+      }
+
+      if (aud) {
+        const auditPill = document.getElementById("auditPill");
+        const ok = aud.hash_chain_valid && aud.replay_exact_match && aud.banker_audit_pass_rate === 1.0;
+        auditPill.className = `pill ${ok ? "audit-ok" : "audit-bad"}`;
+        auditPill.textContent = ok
+          ? `Audit OK · ${aud.banker_audits_passed}/${aud.banker_audits_total} · Hash Chain Verified`
+          : `Audit Alert · Chain:${aud.hash_chain_valid} Replay:${aud.replay_exact_match}`;
+      }
+
+      const banner = document.getElementById("winnerBanner");
+      const winnerNewGameBtn = document.getElementById("winnerNewGameBtn");
+      const winnerWaitMsg = document.getElementById("winnerWaitMsg");
+      if (st.game_over) {
+        banner.classList.add("visible");
+        document.getElementById("winnerText").textContent =
+          mySeat !== null && st.winner === mySeat
+            ? "Victory! You won the match!"
+            : `Game Over — ${playerLabel(st.winner)} won on Turn ${st.turn_number}.`;
+        if (winnerNewGameBtn) winnerNewGameBtn.style.display = canReset ? "" : "none";
+        if (winnerWaitMsg) winnerWaitMsg.style.display = canReset ? "none" : "inline";
+      } else {
+        banner.classList.remove("visible");
+      }
+
+      renderActions(st);
+      renderPlayers(st, fx);
+      renderMarket(st);
+      renderFeed(st);
+    }
+
+    function handleSwapChipClick(role, playerId, cardId) {
+      const swaps = getActiveSwaps(currentState);
+      if (swaps.length === 0 || mySeat === null) return;
+      hideCardPopover(true);
+
+      if (role === "give" && playerId === mySeat) {
+        if (swapState.giveCardId === cardId) {
+          resetSwapState();
+        } else if (swaps.some(s => s.give_card_id === cardId)) {
+          swapState = { giveCardId: cardId, targetPlayerId: null, takeCardId: null };
+        }
+      } else if (role === "take" && swapState.giveCardId) {
+        const valid = swaps.some(
+          s =>
+            s.give_card_id === swapState.giveCardId &&
+            s.target_player_id === playerId &&
+            s.take_card_id === cardId
+        );
+        if (valid) {
+          swapState.targetPlayerId = playerId;
+          swapState.takeCardId = cardId;
+        }
+      }
+
+      renderActions(currentState);
+      renderPlayers(currentState, activeFx);
+    }
+
+    function renderActions(st) {
+      const box = document.getElementById("actionsContainer");
+      const hint = document.getElementById("actionHint");
+      const titleEl = document.getElementById("actionsTitle");
+      if (titleEl) {
+        titleEl.textContent = mySeat !== null ? `Your Actions (Seat ${mySeat})` : "Actions (Spectator)";
+      }
+      box.innerHTML = "";
+
+      if (st.game_over) {
+        resetSwapState();
+        hint.textContent = "Match finished.";
+        return;
+      }
+      if (playbackActive) {
+        resetSwapState();
+        hint.textContent = `Playing back ${playerLabel(st.active_player)}…`;
+        return;
+      }
+      if (busy || isSubmittingAction || isResetting) {
+        resetSwapState();
+        hint.textContent = isResetting ? "Resetting match…" : "Submitting move…";
+        return;
+      }
+      if (mySeat === null || st.active_player !== mySeat || st.legal_actions.length === 0) {
+        resetSwapState();
+        const waitText = `Waiting for Player ${st.active_player}...`;
+        hint.textContent = mySeat === null ? `Spectator · ${waitText}` : waitText;
+        const waitEl = document.createElement("div");
+        waitEl.className = "wait-banner";
+        waitEl.textContent = waitText;
+        box.appendChild(waitEl);
+        return;
+      }
+
+      const myLandmarksCount = st.redacted_state.players[mySeat].landmarks.length;
+      const disableControls = busy || isSubmittingAction || isResetting || playbackActive;
+      hint.textContent = `${st.legal_actions.length} legal action(s)`;
+
+      const swaps = st.legal_actions.filter(a => a.action_type === "SWAP_ESTABLISHMENT");
+      syncSwapState(swaps);
+      const others = st.legal_actions.filter(a => a.action_type !== "SWAP_ESTABLISHMENT");
+      const passAction = swaps.length > 0 ? others.find(a => a.action_type === "PASS") : null;
+      const visibleOthers = swaps.length > 0 ? others.filter(a => a.action_type !== "PASS") : others;
+
+      for (const act of visibleOthers) {
+        const btn = document.createElement("button");
+        btn.disabled = disableControls;
+        const type = act.action_type;
+
+        if (type === "ROLL_1_DIE" || type === "ROLL_2_DICE") {
+          btn.className = "action-btn roll-btn";
+          btn.innerHTML = `<span>${type === "ROLL_1_DIE" ? "🎲 Roll 1 Die" : "🎲🎲 Roll 2 Dice"}</span><span class="sub">${type === "ROLL_1_DIE" ? "Range 1–6" : "Range 2–12"}</span>`;
+        } else if (type === "PASS") {
+          btn.className = "action-btn";
+          btn.innerHTML = `<span>⏭ Pass</span><span class="sub">${st.phase === "BUILD" ? "Skip build" : "Skip"}</span>`;
+        } else if (type === "BUILD_ESTABLISHMENT" || type === "BUILD_LANDMARK" || type === "GIVE_ESTABLISHMENT") {
+          const m = cardMeta(act.card_id);
+          btn.className = `action-btn cat-${m.category}`;
+          btn.dataset.cardId = act.card_id;
+          if (type === "BUILD_ESTABLISHMENT") {
+            const nums = m.activation_numbers.length ? `[${m.activation_numbers.join(",")}]` : "";
+            btn.innerHTML = `<span>Buy ${esc(m.name)}</span><span class="sub">Cost ${m.cost}c · Roll ${nums} · ${esc(m.icon)}</span>`;
+          } else if (type === "BUILD_LANDMARK") {
+            const baseCost = m.landmark_costs ? m.landmark_costs[myLandmarksCount] : "?";
+            btn.innerHTML = `<span>Build ${esc(m.name)}</span><span class="sub">Landmark #${myLandmarksCount + 1} (Base ${baseCost}c)</span>`;
+          } else {
+            btn.innerHTML = `<span>Give ${esc(m.name)}</span><span class="sub">Mandatory Moving Co. transfer</span>`;
+          }
+        }
+        btn.addEventListener("click", () => {
+          hideCardPopover(true);
+          submitAction(act, `UI click: ${act.action_type}`);
+        });
+        box.appendChild(btn);
+      }
+
+      if (swaps.length > 0) {
+        const panel = document.createElement("div");
+        panel.className = "swap-panel";
+
+        const banner = document.createElement("div");
+        banner.className = "swap-banner";
+
+        const actionsRow = document.createElement("div");
+        actionsRow.className = "swap-actions";
+
+        const matchedSwap =
+          swapState.giveCardId && swapState.takeCardId
+            ? swaps.find(
+                s =>
+                  s.give_card_id === swapState.giveCardId &&
+                  s.target_player_id === swapState.targetPlayerId &&
+                  s.take_card_id === swapState.takeCardId
+              )
+            : null;
+
+        if (!swapState.giveCardId) {
+          banner.innerHTML = `
+            <span>Business Center · Step 1: Click one of your highlighted cards to give</span>
+            <span class="swap-summary">${swaps.length} legal swap option(s)</span>
+          `;
+        } else if (!matchedSwap) {
+          const giveName = cardMeta(swapState.giveCardId).name;
+          banner.innerHTML = `
+            <span>Business Center · Step 2: Click an opponent's highlighted card to take</span>
+            <span class="swap-summary">Giving: ${esc(giveName)}</span>
+          `;
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.disabled = disableControls;
+          resetBtn.textContent = "Change Selection";
+          resetBtn.addEventListener("click", () => {
+            resetSwapState();
+            renderActions(currentState);
+            renderPlayers(currentState, activeFx);
+          });
+          actionsRow.appendChild(resetBtn);
+        } else {
+          const giveName = cardMeta(matchedSwap.give_card_id).name;
+          const takeName = cardMeta(matchedSwap.take_card_id).name;
+          const oppLabel = playerLabel(matchedSwap.target_player_id);
+          banner.innerHTML = `
+            <span>Business Center · Ready to Swap with ${esc(oppLabel)}</span>
+            <span class="swap-summary">${esc(giveName)} ↔ ${esc(takeName)}</span>
+          `;
+          const confirmBtn = document.createElement("button");
+          confirmBtn.type = "button";
+          confirmBtn.className = "primary";
+          confirmBtn.disabled = disableControls;
+          confirmBtn.textContent = `Confirm Swap: Give ${giveName} ↔ Take ${takeName}`;
+          confirmBtn.addEventListener("click", () => {
+            submitAction(matchedSwap, "UI Business Center swap");
+          });
+          actionsRow.appendChild(confirmBtn);
+
+          const changeBtn = document.createElement("button");
+          changeBtn.type = "button";
+          changeBtn.disabled = disableControls;
+          changeBtn.textContent = "Change Selection";
+          changeBtn.addEventListener("click", () => {
+            resetSwapState();
+            renderActions(currentState);
+            renderPlayers(currentState, activeFx);
+          });
+          actionsRow.appendChild(changeBtn);
+        }
+
+        if (passAction) {
+          const skipBtn = document.createElement("button");
+          skipBtn.type = "button";
+          skipBtn.disabled = disableControls;
+          skipBtn.textContent = "⏭ Skip";
+          skipBtn.addEventListener("click", () => submitAction(passAction, "UI Business Center skip"));
+          actionsRow.appendChild(skipBtn);
+        }
+
+        panel.appendChild(banner);
+        if (actionsRow.children.length > 0) {
+          panel.appendChild(actionsRow);
+        }
+        box.appendChild(panel);
+      }
+    }
+
+    function renderPlayers(st, fx = activeFx) {
+      const grid = document.getElementById("playersContainer");
+      grid.innerHTML = "";
+      const rs = st.redacted_state;
+      const deltas = fx?.coinDeltas || {};
+      const triggered = fx?.triggeredCards || new Set();
+      const swaps = getActiveSwaps(st);
+      syncSwapState(swaps);
+      const giveCandidates = new Set(swaps.map(s => s.give_card_id));
+      const takeCandidates = new Set(
+        swapState.giveCardId
+          ? swaps
+              .filter(s => s.give_card_id === swapState.giveCardId)
+              .map(s => `${s.target_player_id}:${s.take_card_id}`)
+          : []
+      );
+
+      for (const p of rs.players) {
+        const meta = (st.player_meta || []).find(m => m.player_id === p.player_id) || {};
+        const isYou = mySeat !== null && p.player_id === mySeat;
+        const card = document.createElement("div");
+        card.className = "player-card"
+          + (isYou ? " is-you" : "")
+          + (p.player_id === st.active_player && !st.game_over ? " is-active" : "");
+
+        const delta = deltas[String(p.player_id)] ?? deltas[p.player_id] ?? 0;
+        const deltaHtml = delta !== 0
+          ? `<span class="coin-delta ${delta > 0 ? "pos" : "neg"}">${delta > 0 ? "+" : ""}${delta}c</span>`
+          : "";
+
+        const estChips = Object.entries(p.establishments)
+          .filter(([, qty]) => qty > 0)
+          .map(([cid, qty]) => {
+            const m = cardMeta(cid);
+            const nums = m.activation_numbers.length ? `[${m.activation_numbers.join(",")}]` : "";
+            const isTrig = triggered.has(`${p.player_id}:${cid}`) ? " triggered" : "";
+            let swapClass = "";
+            let swapAttrs = "";
+            if (swaps.length > 0 && mySeat !== null) {
+              if (p.player_id === mySeat && giveCandidates.has(cid)) {
+                swapClass = swapState.giveCardId === cid ? " swap-selected" : " swap-candidate";
+                swapAttrs = ` data-swap-role="give" data-player-id="${mySeat}"`;
+              } else if (
+                p.player_id !== mySeat &&
+                swapState.giveCardId &&
+                takeCandidates.has(`${p.player_id}:${cid}`)
+              ) {
+                const isPicked = swapState.targetPlayerId === p.player_id && swapState.takeCardId === cid;
+                swapClass = isPicked ? " swap-selected" : " swap-candidate";
+                swapAttrs = ` data-swap-role="take" data-player-id="${p.player_id}"`;
+              }
+            }
+            return `<span class="chip cat-${m.category}${isTrig}${swapClass}" data-card-id="${esc(cid)}"${swapAttrs}>${esc(m.name)} ×${qty} ${nums}</span>`;
+          })
+          .join("");
+
+        const lmChips = p.landmarks
+          .map(cid => {
+            const isTrig = triggered.has(`${p.player_id}:${cid}`) ? " triggered" : "";
+            return `<span class="chip cat-landmark${isTrig}" data-card-id="${esc(cid)}">★ ${esc(cardMeta(cid).name)}</span>`;
+          })
+          .join("");
+
+        const youBadgeHtml = isYou ? '<span class="you-badge">YOU</span>' : "";
+        card.innerHTML = `
+          <div class="player-head">
+            <div>
+              <div class="player-name">P${p.player_id}: ${esc(meta.name || `Player ${p.player_id}`)}${youBadgeHtml}</div>
+              <div class="player-role">${esc(meta.role || "")} · Landmarks ${p.landmarks.length}/3</div>
+            </div>
+            <div class="coins-wrap">
+              ${deltaHtml}
+              <div class="coins-badge">${p.coins}c</div>
+            </div>
+          </div>
+          <div class="card-chips">${lmChips || '<span style="font-size:0.74rem;color:var(--muted)">No landmarks</span>'}</div>
+          <div class="card-chips">${estChips || '<span style="font-size:0.74rem;color:var(--muted)">No establishments</span>'}</div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function renderMarket(st) {
+      const box = document.getElementById("marketContainer");
+      box.innerHTML = "";
+      const rs = st.redacted_state;
+      const myLmCount = mySeat !== null && rs.players[mySeat] ? rs.players[mySeat].landmarks.length : 0;
+
+      const rows = [
+        { label: `Establishments 1–6 (Deck: ${rs.deck_counts.est_1_6})`, items: rs.market_1_6, isLm: false },
+        { label: `Establishments 7–12 (Deck: ${rs.deck_counts.est_7_12})`, items: rs.market_7_12, isLm: false },
+        { label: `Landmarks (Deck: ${rs.deck_counts.landmarks})`, items: rs.market_landmarks, isLm: true },
+      ];
+
+      for (const row of rows) {
+        const wrap = document.createElement("div");
+        const label = document.createElement("div");
+        label.className = "market-row-label";
+        label.textContent = row.label;
+        wrap.appendChild(label);
+
+        const cards = document.createElement("div");
+        cards.className = "market-cards";
+        for (const [cid, qty] of Object.entries(row.items)) {
+          const m = cardMeta(cid);
+          const el = document.createElement("div");
+          el.className = `market-card cat-${m.category}`;
+          el.dataset.cardId = cid;
+          const costText = row.isLm && m.landmark_costs
+            ? `Costs ${m.landmark_costs.join("/")} (Next: ${m.landmark_costs[Math.min(myLmCount, 2)]}c)`
+            : `Cost ${m.cost}c`;
+          const rollText = m.activation_numbers.length
+            ? `Roll ${m.activation_numbers.join(",")}`
+            : `${m.timing || ""} · ${m.scope || ""}`;
+          el.innerHTML = `
+            <div class="mc-title"><span>${esc(m.name)}</span><span>×${qty}</span></div>
+            <div class="mc-meta"><span>${esc(costText)}</span><span>${esc(m.icon)}</span></div>
+            <div class="mc-meta"><span>${esc(rollText)}</span><span>${esc(m.category)}</span></div>
+          `;
+          cards.appendChild(el);
+        }
+        wrap.appendChild(cards);
+        box.appendChild(wrap);
+      }
+    }
+
+    function eventDotClass(ev) {
+      switch (ev.event_type) {
+        case "dice_rolled":
+          return "cat-dice";
+        case "blue_income_paid":
+          return "cat-blue";
+        case "green_income_paid":
+          return "cat-green";
+        case "red_debt_settled":
+          return "cat-red";
+        case "purple_steal_settled":
+        case "business_center_swapped":
+        case "moving_company_transfer":
+          return "cat-purple";
+        case "landmark_built":
+        case "landmark_triggered":
+        case "game_won":
+          return "cat-landmark";
+        default:
+          return "";
+      }
+    }
+
+    function formatEvent(ev) {
+      const p = ev.payload || {};
+      switch (ev.event_type) {
+        case "game_initialized":
+          return `Match started (seed ${p.seed}, 5 players start with ${p.starting_coins}c).`;
+        case "setup_completed":
+          return `Setup finished — Turn 1 begins with ${playerLabel(p.first_active_player)}.`;
+        case "establishment_built":
+          return `${playerLabel(p.player_id)} built ${cardMeta(p.card_id).name} (-${p.cost}c).`;
+        case "landmark_built":
+          return `${playerLabel(p.player_id)} built ★ ${cardMeta(p.card_id).name} (#${p.landmark_number}, -${p.cost}c).`;
+        case "setup_passed":
+        case "build_passed":
+          return `${playerLabel(p.player_id)} passed.`;
+        case "dice_rolled":
+          return `${playerLabel(p.player_id)} rolled [${p.dice.join("+")}] = ${p.total}${p.is_doubles ? " (Doubles!)" : ""}.`;
+        case "red_debt_settled":
+          return `${cardMeta(p.card_id).name}: ${playerLabel(p.debtor)} paid ${p.transferred}c to ${playerLabel(p.creditor)}${p.forgiven ? ` (${p.forgiven}c forgiven)` : ""}.`;
+        case "blue_income_paid":
+        case "green_income_paid":
+          return `${cardMeta(p.card_id).name} ×${p.copies}: ${playerLabel(p.player_id)} earned +${p.total_coins}c.`;
+        case "purple_steal_settled":
+          return `${cardMeta(p.card_id).name}: ${playerLabel(p.creditor)} took ${p.transferred}c from ${playerLabel(p.debtor)}.`;
+        case "business_center_swapped":
+          return `Business Center: ${playerLabel(p.player_id)} swapped ${cardMeta(p.give_card_id).name} for ${playerLabel(p.target_player_id)}'s ${cardMeta(p.take_card_id).name}.`;
+        case "moving_company_transfer":
+          return `Moving Company: ${playerLabel(p.from_player)} gave ${cardMeta(p.card_id).name} to ${playerLabel(p.to_player)}.`;
+        case "landmark_triggered":
+          return `★ ${cardMeta(p.card_id).name} triggered for ${playerLabel(p.player_id)} (${p.effect || "effect"}).`;
+        case "zero_coin_build_relief":
+          return `${playerLabel(p.player_id)} received +1c zero-coin build relief.`;
+        case "extra_turn_started":
+          return `Extra turn for ${playerLabel(p.active_player)}!`;
+        case "game_won":
+          return `🏆 ${playerLabel(p.winner)} wins the game!`;
+        case "guardrail_violation":
+          return `⚠ Guardrail fallback executed for ${playerLabel(p.player_id)}.`;
+        default:
+          return `${ev.event_type}: ${JSON.stringify(p)}`;
+      }
+    }
+
+    function groupEventsIntoTurnCards(events) {
+      const cards = [];
+      let current = null;
+
+      for (const ev of events || []) {
+        const p = ev.payload || {};
+        if (ev.event_type === "game_initialized" || ev.event_type === "setup_completed") {
+          cards.push({
+            turn: ev.turn,
+            playerId: null,
+            title: ev.event_type === "game_initialized" ? "Match Start" : "Setup Complete",
+            diceRoll: null,
+            events: [ev],
+          });
+          current = null;
+          continue;
+        }
+
+        if (ev.turn === 0) {
+          const pid = p.player_id ?? null;
+          cards.push({
+            turn: 0,
+            playerId: pid,
+            title: `Setup · ${playerLabel(pid)}`,
+            diceRoll: null,
+            events: [ev],
+          });
+          current = null;
+          continue;
+        }
+
+        if (ev.event_type === "dice_rolled") {
+          current = {
+            turn: ev.turn,
+            playerId: p.player_id ?? null,
+            title: `Turn ${ev.turn} · ${playerLabel(p.player_id)}`,
+            diceRoll: p,
+            events: [ev],
+          };
+          cards.push(current);
+          continue;
+        }
+
+        if (current && current.turn === ev.turn) {
+          current.events.push(ev);
+        } else {
+          const pid = p.player_id ?? p.winner ?? p.active_player ?? null;
+          current = {
+            turn: ev.turn,
+            playerId: pid,
+            title: `Turn ${ev.turn} · ${playerLabel(pid)}`,
+            diceRoll: null,
+            events: [ev],
+          };
+          cards.push(current);
+        }
+      }
+      return cards;
+    }
+
+    function renderFeed(st) {
+      const box = document.getElementById("feedContainer");
+      const allEvents = st.recent_events || [];
+      const cards = groupEventsIntoTurnCards(allEvents).reverse();
+      const countEl = document.getElementById("feedCount");
+      if (countEl) {
+        countEl.textContent = `${cards.length} turn card(s) · ${allEvents.length} events`;
+      }
+      box.innerHTML = cards
+        .map(card => {
+          const pClass = card.playerId !== null ? ` p-${card.playerId}` : "";
+          const diceHtml = card.diceRoll
+            ? `<span class="turn-card-dice">🎲 [${card.diceRoll.dice.join("+")}] = ${card.diceRoll.total}${card.diceRoll.is_doubles ? " ★" : ""}</span>`
+            : "";
+          const evsHtml = card.events
+            .map(ev => `<div class="feed-ev"><span class="ev-dot ${eventDotClass(ev)}"></span><span>${esc(formatEvent(ev))}</span></div>`)
+            .join("");
+          return `
+            <div class="turn-card${pClass}">
+              <div class="turn-card-head">
+                <span class="turn-card-title">${esc(card.title)}</span>
+                ${diceHtml}
+              </div>
+              <div class="turn-card-events">${evsHtml}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function positionPopover(targetEl) {
+      const pop = document.getElementById("cardPopover");
+      const rect = targetEl.getBoundingClientRect();
+      const pad = 10;
+      const popW = pop.offsetWidth || 310;
+      const popH = pop.offsetHeight || 170;
+
+      let left = rect.left;
+      if (left + popW > window.innerWidth - pad) {
+        left = window.innerWidth - popW - pad;
+      }
+      if (left < pad) left = pad;
+
+      let top = rect.bottom + 8;
+      if (top + popH > window.innerHeight - pad) {
+        top = rect.top - popH - 8;
+      }
+      if (top < pad) top = pad;
+
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+    }
+
+    function showCardPopover(cardId, targetEl, pinned = false, customHint = null) {
+      const m = cardMeta(cardId);
+      const pop = document.getElementById("cardPopover");
+      const costLabel = m.landmark_costs
+        ? `Costs: ${m.landmark_costs.join(" / ")}c`
+        : `Cost: ${m.cost !== null && m.cost !== undefined ? m.cost : "—"}c`;
+      const rollLabel = m.activation_numbers && m.activation_numbers.length
+        ? `Activates on: ${m.activation_numbers.join(", ")}`
+        : `${m.timing || "landmark"} · ${m.scope || ""}`;
+      const qtyLabel = m.quantity ? `Deck copies: ${m.quantity}` : "";
+      const hintLabel = customHint || (pinned ? "Pinned (click outside / Esc)" : "Click to pin");
+
+      pop.className = `card-popover cat-${m.color || m.category}${pinned ? " pinned" : ""}`;
+      pop.innerHTML = `
+        <div class="cp-head">
+          <div class="cp-title">${esc(m.name)}</div>
+          <span class="cp-pin-hint">${esc(hintLabel)}</span>
+        </div>
+        <div class="cp-badges">
+          <span class="cp-badge">${esc(m.type)}</span>
+          <span class="cp-badge">${esc(m.color || m.category)}</span>
+          ${m.icon ? `<span class="cp-badge">Icon: ${esc(m.icon)}</span>` : ""}
+        </div>
+        <div class="cp-effect">${esc(m.effect_text || "No effect description available.")}</div>
+        <div class="cp-meta">
+          <span>${esc(costLabel)}</span>
+          <span>${esc(rollLabel)}</span>
+          ${qtyLabel ? `<span>${esc(qtyLabel)}</span>` : ""}
+        </div>
+      `;
+      pop.hidden = false;
+      positionPopover(targetEl);
+    }
+
+    function hideCardPopover(force = false) {
+      if (!force && pinnedPopoverCardId) return;
+      pinnedPopoverCardId = null;
+      const pop = document.getElementById("cardPopover");
+      pop.hidden = true;
+      pop.classList.remove("pinned");
+    }
+
+    function bindCardPopoverEvents(containerId, { allowPin = true } = {}) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.addEventListener("mouseover", ev => {
+        if (pinnedPopoverCardId) return;
+        const target = ev.target.closest("[data-card-id]");
+        if (!target || !container.contains(target)) return;
+        const hint = target.hasAttribute("data-swap-role")
+          ? "Click card to select for swap"
+          : !allowPin
+            ? "Hover preview"
+            : null;
+        showCardPopover(target.dataset.cardId, target, false, hint);
+      });
+
+      container.addEventListener("mouseout", ev => {
+        if (pinnedPopoverCardId) return;
+        const from = ev.target.closest("[data-card-id]");
+        const to = ev.relatedTarget ? ev.relatedTarget.closest("[data-card-id]") : null;
+        if (from && from !== to) {
+          hideCardPopover(false);
+        }
+      });
+
+      container.addEventListener("click", ev => {
+        const target = ev.target.closest("[data-card-id]");
+        if (!target || !container.contains(target)) return;
+        if (target.hasAttribute("data-swap-role")) {
+          ev.stopPropagation();
+          const role = target.dataset.swapRole;
+          const pid = Number.parseInt(target.dataset.playerId, 10);
+          handleSwapChipClick(role, pid, target.dataset.cardId);
+          return;
+        }
+        if (!allowPin) {
+          hideCardPopover(true);
+          return;
+        }
+        ev.stopPropagation();
+        const cid = target.dataset.cardId;
+        if (pinnedPopoverCardId === cid) {
+          hideCardPopover(true);
+        } else {
+          pinnedPopoverCardId = cid;
+          showCardPopover(cid, target, true);
+        }
+      });
+    }
+
+    async function loadCardsCatalog() {
+      const res = await fetch("/cards");
+      if (!res.ok) throw new Error(`Failed to load /cards (${res.status})`);
+      cardsCatalog = await res.json();
+    }
+
+    function exportMatchLog() {
+      const a = document.createElement("a");
+      a.href = "/export";
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    document.addEventListener("click", ev => {
+      if (!pinnedPopoverCardId) return;
+      const pop = document.getElementById("cardPopover");
+      if (!pop.contains(ev.target)) {
+        hideCardPopover(true);
+      }
+    });
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && pinnedPopoverCardId) {
+        hideCardPopover(true);
+      }
+    });
+
+    bindCardPopoverEvents("actionsContainer", { allowPin: false });
+    bindCardPopoverEvents("playersContainer", { allowPin: true });
+    bindCardPopoverEvents("marketContainer", { allowPin: true });
+
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => setPlaybackSpeed(btn.dataset.speed));
+    });
+    document.getElementById("nextStepBtn").addEventListener("click", () => {
+      if (playbackActive && playbackResolveStep) {
+        const fn = playbackResolveStep;
+        playbackResolveStep = null;
+        fn();
+      }
+    });
+    document.getElementById("skipTurnBtn").addEventListener("click", () => {
+      if (!playbackActive) return;
+      playbackSkipRequested = true;
+      if (playbackResolveStep) {
+        const fn = playbackResolveStep;
+        playbackResolveStep = null;
+        fn();
+      }
+    });
+    document.getElementById("newGameBtn").addEventListener("click", resetGame);
+    document.getElementById("winnerNewGameBtn").addEventListener("click", resetGame);
+    document.getElementById("exportLogBtn").addEventListener("click", exportMatchLog);
+
+    updatePlaybackUI("Ready");
+    Promise.all([loadCardsCatalog(), fetchStateAndAudit()]).catch(err => showError(String(err)));
+  </script>
+</body>
+</html>
