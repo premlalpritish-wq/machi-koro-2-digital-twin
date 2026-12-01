@@ -662,6 +662,239 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
+    /* Reference Card Modal */
+    .ref-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .ref-modal-backdrop[hidden] { display: none; }
+    .ref-modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ref-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .ref-modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .ref-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .ref-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .ref-tab-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .ref-tab-btn.active {
+      background: #0284c7;
+      color: #fff;
+    }
+    .ref-close-btn {
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+    .ref-modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .ref-tab-panel[hidden] { display: none; }
+
+    /* Tab 1: Game Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .flow-grid { grid-template-columns: 1fr; }
+    }
+    .flow-col-head {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .flow-col-head.opp { color: var(--muted); }
+    .flow-step {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    @media (max-width: 720px) {
+      .flow-step { grid-template-columns: 1fr; }
+    }
+    .flow-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+    .flow-card.muted {
+      background: rgba(19, 27, 46, 0.5);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+    }
+    .flow-step-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .flow-callout {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .flow-colors {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flow-color-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.83rem;
+    }
+    @media (max-width: 720px) {
+      .flow-color-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .flow-color-row.c-red { border-left-color: var(--red); }
+    .flow-color-row.c-blue { border-left-color: var(--blue); }
+    .flow-color-row.c-green { border-left-color: var(--green); }
+    .flow-color-row.c-purple { border-left-color: var(--purple); }
+    .flow-color-row.c-gold { border-left-color: var(--landmark); }
+    .flow-arrow {
+      font-weight: 800;
+      color: var(--gold);
+      margin: 0 4px;
+    }
+
+    /* Tab 2: Dice & Card Chart */
+    .chart-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .dice-chart {
+      min-width: 780px;
+      display: grid;
+      grid-template-columns: 96px repeat(12, minmax(48px, 1fr));
+      gap: 4px;
+      align-items: stretch;
+      font-size: 0.76rem;
+    }
+    .dc-label {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .dc-head {
+      text-align: center;
+      font-weight: 800;
+      padding: 6px 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+    }
+    .dc-cell {
+      text-align: center;
+      padding: 6px 4px;
+      background: rgba(26, 37, 61, 0.45);
+      border: 1px solid rgba(38, 52, 82, 0.7);
+      border-radius: 6px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dc-split {
+      border-right: 2px solid rgba(56, 189, 248, 0.45) !important;
+    }
+    .dc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      padding: 6px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .dc-bar.cat-red { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.65); }
+    .dc-bar.cat-blue { background: rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.65); }
+    .dc-bar.cat-green { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.65); }
+    .dc-bar.cat-purple { background: rgba(168, 85, 247, 0.2); border-color: rgba(168, 85, 247, 0.65); }
   </style>
 </head>
 <body>
@@ -680,6 +913,7 @@
         <input id="seedInput" type="number" placeholder="Random seed" title="Optional RNG seed" />
         <button class="primary" id="newGameBtn" type="button">New Game</button>
         <button id="exportLogBtn" type="button" title="Download full hash-chained match log (.jsonl)">Export Log</button>
+        <button id="refCardBtn" type="button" title="Open official Machi Koro 2 Player Reference Card">Reference Card</button>
       </div>
     </header>
 
@@ -740,6 +974,205 @@
   </div>
 
   <div id="cardPopover" class="card-popover" role="tooltip" hidden></div>
+
+  <div id="refCardModal" class="ref-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="refModalTitle" hidden>
+    <div class="ref-modal">
+      <div class="ref-modal-head">
+        <span class="ref-modal-title" id="refModalTitle">Machi Koro 2 — Player Reference Card</span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="ref-tabs" role="tablist">
+            <button type="button" class="ref-tab-btn active" data-ref-tab="flow" role="tab" aria-selected="true">Game Flow</button>
+            <button type="button" class="ref-tab-btn" data-ref-tab="chart" role="tab" aria-selected="false">Dice &amp; Card Chart</button>
+          </div>
+          <button type="button" class="ref-close-btn" id="refCloseBtn" aria-label="Close Reference Card">✕</button>
+        </div>
+      </div>
+      <div class="ref-modal-body">
+        <div id="refTabFlow" class="ref-tab-panel">
+          <div class="flow-grid">
+            <div class="flow-col-head">On Your Turn...</div>
+            <div class="flow-col-head opp">On Opponent Turns...</div>
+
+            <div class="flow-step">
+              <div class="flow-card">
+                <div class="flow-step-num">Step 1</div>
+                Roll 1 or 2 dice.
+              </div>
+              <div class="flow-card muted">Wait for active player's roll.</div>
+            </div>
+
+            <div class="flow-colors">
+              <div class="flow-step-num" style="margin:2px 0 0 2px">Step 2 · Resolve Building Effects (Exact Color Order)</div>
+              <div class="flow-color-row c-red">
+                <div><strong>Red:</strong> Pay other players for their restaurants <span class="flow-arrow">→</span></div>
+                <div>Opponent earns income from their restaurants.</div>
+              </div>
+              <div class="flow-color-row c-blue">
+                <div><strong>Blue:</strong> Active player earns income from primary industries</div>
+                <div><span class="flow-arrow">← Bank →</span> Opponents also earn income from primary industries.</div>
+              </div>
+              <div class="flow-color-row c-green">
+                <div><strong>Green:</strong> Active earns income from secondary industries</div>
+                <div><span class="flow-arrow">← Bank</span> (Active player only)</div>
+              </div>
+              <div class="flow-color-row c-purple">
+                <div><strong>Purple:</strong> Active earns income from major establishments</div>
+                <div><span class="flow-arrow">←</span> Opponents pay active player.</div>
+              </div>
+              <div class="flow-color-row c-gold">
+                <div><strong>Gold (Landmarks):</strong> Active earns income from landmarks</div>
+                <div><span class="flow-arrow">←</span> Opponents pay active player.</div>
+              </div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-card">
+                <div class="flow-step-num">Step 3</div>
+                If you have no coins, get 1 coin from the bank.
+              </div>
+              <div class="flow-card muted">—</div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-card">
+                <div class="flow-step-num">Step 4</div>
+                Build 1 establishment or landmark (optional).
+                <div class="flow-callout">If you build your third landmark, you win!</div>
+              </div>
+              <div class="flow-card muted">—</div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-card">
+                <div class="flow-step-num">Step 5</div>
+                End of turn.
+              </div>
+              <div class="flow-card muted">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="refTabChart" class="ref-tab-panel" hidden>
+          <div class="chart-scroll">
+            <div class="dice-chart">
+              <!-- Header 1..12 -->
+              <div class="dc-label">Roll Total</div>
+              <div class="dc-head">1</div>
+              <div class="dc-head">2</div>
+              <div class="dc-head">3</div>
+              <div class="dc-head">4</div>
+              <div class="dc-head">5</div>
+              <div class="dc-head dc-split">6</div>
+              <div class="dc-head">7</div>
+              <div class="dc-head">8</div>
+              <div class="dc-head">9</div>
+              <div class="dc-head">10</div>
+              <div class="dc-head">11</div>
+              <div class="dc-head">12</div>
+
+              <!-- 1-Die Row -->
+              <div class="dc-label">1 Die</div>
+              <div class="dc-cell">1/6</div>
+              <div class="dc-cell">1/6</div>
+              <div class="dc-cell">1/6</div>
+              <div class="dc-cell">1/6</div>
+              <div class="dc-cell">1/6</div>
+              <div class="dc-cell dc-split">1/6</div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+
+              <!-- 2-Dice Row -->
+              <div class="dc-label">2 Dice</div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell">1/36</div>
+              <div class="dc-cell">2/36</div>
+              <div class="dc-cell">3/36</div>
+              <div class="dc-cell">4/36</div>
+              <div class="dc-cell dc-split">5/36</div>
+              <div class="dc-cell">6/36</div>
+              <div class="dc-cell">5/36</div>
+              <div class="dc-cell">4/36</div>
+              <div class="dc-cell">3/36</div>
+              <div class="dc-cell">2/36</div>
+              <div class="dc-cell">1/36</div>
+
+              <!-- Red Row -->
+              <div class="dc-label" style="border-left:4px solid var(--red)">Red</div>
+              <div class="dc-bar cat-red" style="grid-column: 2 / 3">Sushi Bar</div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-red" style="grid-column: 4 / 5">Café</div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell dc-split"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-red" style="grid-column: 9 / 10">Hamburger Stand</div>
+              <div class="dc-bar cat-red" style="grid-column: 10 / 12">Family Restaurant</div>
+              <div class="dc-cell"></div>
+
+              <!-- Blue Row 1 -->
+              <div class="dc-label" style="border-left:4px solid var(--blue)">Blue (1)</div>
+              <div class="dc-bar cat-blue" style="grid-column: 2 / 4">Wheat Field</div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-blue" style="grid-column: 5 / 6">Flower Garden</div>
+              <div class="dc-bar cat-blue" style="grid-column: 6 / 7">Forest</div>
+              <div class="dc-cell dc-split"></div>
+              <div class="dc-bar cat-blue" style="grid-column: 8 / 9">Corn Field</div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-blue" style="grid-column: 11 / 12">Apple Orchard</div>
+              <div class="dc-bar cat-blue" style="grid-column: 12 / 14">Mine</div>
+
+              <!-- Blue Row 2 -->
+              <div class="dc-label" style="border-left:4px solid var(--blue)">Blue (2)</div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-blue" style="grid-column: 3 / 4">Vineyard</div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell dc-split"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+
+              <!-- Green Row -->
+              <div class="dc-label" style="border-left:4px solid var(--green)">Green</div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-green" style="grid-column: 3 / 5">Bakery</div>
+              <div class="dc-bar cat-green" style="grid-column: 5 / 6">Convenience Store</div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-green dc-split" style="grid-column: 7 / 8">Flower Shop</div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-green" style="grid-column: 9 / 10">Furniture Factory</div>
+              <div class="dc-bar cat-green" style="grid-column: 10 / 11">Winery</div>
+              <div class="dc-bar cat-green" style="grid-column: 11 / 13">Food Warehouse</div>
+              <div class="dc-cell"></div>
+
+              <!-- Purple Row -->
+              <div class="dc-label" style="border-left:4px solid var(--purple)">Purple</div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-bar cat-purple dc-split" style="grid-column: 7 / 8">Business Center</div>
+              <div class="dc-bar cat-purple" style="grid-column: 8 / 9">Stadium</div>
+              <div class="dc-bar cat-purple" style="grid-column: 9 / 11">Shopping District</div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+              <div class="dc-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const urlParams = new URLSearchParams(window.location.search);
@@ -1981,10 +2414,52 @@
       }
     });
     document.addEventListener("keydown", ev => {
-      if (ev.key === "Escape" && pinnedPopoverCardId) {
-        hideCardPopover(true);
+      if (ev.key === "Escape") {
+        const refModal = document.getElementById("refCardModal");
+        if (refModal && !refModal.hidden) {
+          refModal.hidden = true;
+          return;
+        }
+        if (pinnedPopoverCardId) {
+          hideCardPopover(true);
+        }
       }
     });
+
+    (function initRefCardModal() {
+      const modal = document.getElementById("refCardModal");
+      const openBtn = document.getElementById("refCardBtn");
+      const closeBtn = document.getElementById("refCloseBtn");
+      const tabBtns = document.querySelectorAll("[data-ref-tab]");
+      const flowPanel = document.getElementById("refTabFlow");
+      const chartPanel = document.getElementById("refTabChart");
+
+      if (!modal || !openBtn || !closeBtn) return;
+
+      openBtn.addEventListener("click", () => {
+        modal.hidden = false;
+      });
+      closeBtn.addEventListener("click", () => {
+        modal.hidden = true;
+      });
+      modal.addEventListener("click", ev => {
+        if (ev.target === modal) {
+          modal.hidden = true;
+        }
+      });
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.refTab;
+          tabBtns.forEach(b => {
+            const active = b.dataset.refTab === target;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          if (flowPanel) flowPanel.hidden = target !== "flow";
+          if (chartPanel) chartPanel.hidden = target !== "chart";
+        });
+      });
+    })();
 
     bindCardPopoverEvents("actionsContainer", { allowPin: false });
     bindCardPopoverEvents("playersContainer", { allowPin: true });
